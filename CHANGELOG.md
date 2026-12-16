@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
 ### Added
 
 - Daitem / Logisty (Hager) integration: alarm panel (armed switch, triggered indicator, battery) and sensors (opening, motion, smoke), with account configuration, a connection test action, three scene triggers (mode changed, alarm triggered, panel offline), two scene actions (set the alarm mode, refresh) and an alarm status dashboard widget, in English, French, German and Spanish.
@@ -22,4 +24,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, weather driver, scenes and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-daitem-logisty-hager/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-daitem-logisty-hager/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-daitem-logisty-hager/releases/tag/v1.1.0
