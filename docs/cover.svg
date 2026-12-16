@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#12263f"/>
+  <circle cx="400" cy="200" r="130" fill="#1d3a5f"/>
+  <path d="M400 95 L490 130 V205 C490 255 450 290 400 310 C350 290 310 255 310 205 V130 Z" fill="#e8f1fb"/>
+  <path d="M400 125 L465 150 V205 C465 240 437 265 400 281 Z" fill="#d6001c"/>
+  <rect x="368" y="190" width="64" height="48" rx="8" fill="#12263f"/>
+  <path d="M380 190 V175 a20 20 0 0 1 40 0 V190" fill="none" stroke="#12263f" stroke-width="10"/>
+  <text x="400" y="400" font-family="Helvetica, Arial, sans-serif" font-size="58" font-weight="700" fill="#ffffff" text-anchor="middle">Daitem / Logisty</text>
+  <text x="400" y="455" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#9fc0e6" text-anchor="middle">(Hager) · Gladys Assistant</text>
+</svg>

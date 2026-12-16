@@ -4,176 +4,392 @@
   "name": "Daitem / Logisty (Hager)",
   "description": {
     "en": "Daitem e-Nova and Logisty alarms",
-    "fr": "Intégration Daitem / Logisty (Hager) pour Gladys Assistant.",
-    "de": "Daitem / Logisty (Hager)-Integration für Gladys Assistant.",
-    "es": "Integración de Daitem / Logisty (Hager) para Gladys Assistant."
+    "fr": "Alarmes Daitem e-Nova et Logisty : état, armement, capteurs",
+    "de": "Daitem e-Nova- und Logisty-Alarme: Status, Scharfschalten, Sensoren",
+    "es": "Alarmas Daitem e-Nova y Logisty: estado, armado y sensores"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-daitem-logisty-hager:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-daitem-logisty-hager/main/cover.png",
   "categories": ["security"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Daitem account",
+        "fr": "Compte Daitem",
+        "de": "Daitem-Konto",
+        "es": "Cuenta Daitem"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Sign in with the account of the Daitem / Logisty app. The alarm is read through the Hager cloud.",
+        "fr": "Connectez-vous avec le compte de l'application Daitem / Logisty. L'alarme est lue via le cloud Hager.",
+        "de": "Melden Sie sich mit dem Konto der Daitem-/Logisty-App an. Die Alarmanlage wird über die Hager-Cloud gelesen.",
+        "es": "Inicie sesión con la cuenta de la app Daitem / Logisty. La alarma se lee a través de la nube de Hager."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.fr",
+        "de": "name@beispiel.de",
+        "es": "nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (15 minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (15 minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens 15).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo 15)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 60,
+      "min": 15,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "alarm_mode_changed",
+      "label": {
+        "en": "Alarm mode changed",
+        "fr": "Mode de l'alarme changé",
+        "de": "Alarmmodus geändert",
+        "es": "Modo de alarma cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The alarm was armed, partially armed or disarmed.",
+        "fr": "L'alarme a été activée, partiellement activée ou désactivée.",
+        "de": "Die Alarmanlage wurde scharf, teilweise scharf oder unscharf geschaltet.",
+        "es": "La alarma se activó, se activó parcialmente o se desactivó."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Alarm panel",
+            "fr": "Centrale",
+            "de": "Zentrale",
+            "es": "Central"
+          }
         },
         {
-          "key": "target",
+          "key": "mode",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "off",
+              "label": {
+                "en": "Disarmed",
+                "fr": "Désactivée",
+                "de": "Unscharf",
+                "es": "Desactivada"
+              }
+            },
+            {
+              "value": "partial",
+              "label": {
+                "en": "Partial",
+                "fr": "Partielle",
+                "de": "Teilweise",
+                "es": "Parcial"
+              }
+            },
+            {
+              "value": "total",
+              "label": {
+                "en": "Armed",
+                "fr": "Activée",
+                "de": "Scharf",
+                "es": "Activada"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "mode",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          }
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Panel name",
+            "fr": "Nom de la centrale",
+            "de": "Name der Zentrale",
+            "es": "Nombre de la central"
+          }
+        }
+      ]
+    },
+    {
+      "key": "alarm_triggered",
+      "label": {
+        "en": "Alarm triggered",
+        "fr": "Alarme déclenchée",
+        "de": "Alarm ausgelöst",
+        "es": "Alarma disparada"
+      },
+      "description": {
+        "en": "The alarm went off (intrusion or other alert).",
+        "fr": "L'alarme s'est déclenchée (intrusion ou autre alerte).",
+        "de": "Die Alarmanlage hat ausgelöst (Einbruch oder anderer Alarm).",
+        "es": "La alarma se disparó (intrusión u otra alerta)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Alarm panel",
+            "fr": "Centrale",
+            "de": "Zentrale",
+            "es": "Central"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Panel name",
+            "fr": "Nom de la centrale",
+            "de": "Name der Zentrale",
+            "es": "Nombre de la central"
+          }
+        }
+      ]
+    },
+    {
+      "key": "panel_offline",
+      "label": {
+        "en": "Panel offline",
+        "fr": "Centrale hors ligne",
+        "de": "Zentrale offline",
+        "es": "Central sin conexión"
+      },
+      "description": {
+        "en": "The alarm panel lost its connection to the cloud.",
+        "fr": "La centrale a perdu sa connexion au cloud.",
+        "de": "Die Zentrale hat die Verbindung zur Cloud verloren.",
+        "es": "La central perdió la conexión con la nube."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Alarm panel",
+            "fr": "Centrale",
+            "de": "Zentrale",
+            "es": "Central"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Panel name",
+            "fr": "Nom de la centrale",
+            "de": "Name der Zentrale",
+            "es": "Nombre de la central"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_alarm_mode",
+      "label": {
+        "en": "Set the alarm mode",
+        "fr": "Régler le mode de l'alarme",
+        "de": "Alarmmodus setzen",
+        "es": "Establecer el modo de alarma"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Arm, partially arm or disarm the alarm.",
+        "fr": "Active, active partiellement ou désactive l'alarme.",
+        "de": "Alarmanlage scharf, teilweise scharf oder unscharf schalten.",
+        "es": "Activa, activa parcialmente o desactiva la alarma."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
+          "key": "mode",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "off",
+              "label": {
+                "en": "Disarmed",
+                "fr": "Désactivée",
+                "de": "Unscharf",
+                "es": "Desactivada"
+              }
+            },
+            {
+              "value": "partial",
+              "label": {
+                "en": "Partial",
+                "fr": "Partielle",
+                "de": "Teilweise",
+                "es": "Parcial"
+              }
+            },
+            {
+              "value": "total",
+              "label": {
+                "en": "Armed",
+                "fr": "Activée",
+                "de": "Scharf",
+                "es": "Activada"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Resulting mode",
+            "fr": "Mode obtenu",
+            "de": "Resultierender Modus",
+            "es": "Modo resultante"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_alarm",
+      "label": {
+        "en": "Refresh the alarm status",
+        "fr": "Rafraîchir l'état de l'alarme",
+        "de": "Alarmstatus aktualisieren",
+        "es": "Actualizar el estado de la alarma"
+      },
+      "description": {
+        "en": "Read the alarm state from the cloud now.",
+        "fr": "Lit l'état de l'alarme depuis le cloud maintenant.",
+        "de": "Liest den Alarmstatus jetzt aus der Cloud.",
+        "es": "Lee ahora el estado de la alarma desde la nube."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "alarm",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Alarm triggered",
+            "fr": "Alarme déclenchée",
+            "de": "Alarm ausgelöst",
+            "es": "Alarma disparada"
+          }
+        },
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "alarm_status",
+      "label": {
+        "en": "Alarm status",
+        "fr": "État de l'alarme",
+        "de": "Alarmstatus",
+        "es": "Estado de la alarma"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Mode, alarm and panel connection, with arm and disarm buttons.",
+        "fr": "Mode, alarme et connexion de la centrale, avec boutons d'armement.",
+        "de": "Modus, Alarm und Zentralenverbindung mit Schaltflächen zum Scharfschalten.",
+        "es": "Modo, alarma y conexión de la central, con botones de armado."
+      },
+      "icon": "shield",
+      "action_timeout_seconds": 30
     }
   ]
 }
